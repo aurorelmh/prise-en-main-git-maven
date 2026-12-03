@@ -5,16 +5,22 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class App extends Application
-{
-    public static void main( String[] args )
-    {
-            launch(args);
+public class App extends Application {
+    /**
+     * Main function to launch the app.
+     * @param args
+     */
+    public static void main(final String[] args) {
+        launch(args);
     }
 
+    /**
+     * @see javafx.application.Application#start(javafx.stage.Stage)
+     */
     @Override
-    public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr/esir/omd/ci/TaskView.fxml"));
+    public void start(final Stage primaryStage) throws Exception {
+        String filename = "/fr/esir/omd/ci/TaskView.fxml";
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(filename));
         primaryStage.setTitle("Liste de Tâches");
         primaryStage.setScene(new Scene(loader.load()));
         primaryStage.show();
