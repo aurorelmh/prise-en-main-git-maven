@@ -26,11 +26,19 @@ public class TaskManager {
         tasks = new ArrayList<>();
     }
 
+    /**
+     * Add task to list
+     * @param task to add to the list
+     */
     public void addTask(Task task) {
         tasks.add(task);
         logger.info("Nouvelle tâche ajoutée {}", task.getTitle());
     }
 
+    /**
+     * Getter for task list
+     * @return list of tasks
+     */
     public List<Task> getTasks() {
         logger.debug("Récupération de la liste des {} tâches", tasks.size());
         return tasks;

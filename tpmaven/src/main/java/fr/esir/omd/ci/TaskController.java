@@ -25,12 +25,19 @@ public class TaskController {
         fileHandler = new FileHandler();
     }
 
+    /**
+     * initialize buttons to save
+     */
     public void initialize() {
         saveJsonButton.setOnAction(e -> saveTask("json"));
         saveCsvButton.setOnAction(e -> saveTask("csv"));
         savePdfButton.setOnAction(e -> saveTask("pdf"));
     }
 
+    /**
+     * Export task to chosen format
+     * @param format in which to save the task
+     */
     private void saveTask(String format) {
         String title = titleField.getText();
         String description = descriptionField.getText();
