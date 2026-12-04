@@ -50,11 +50,4 @@ public class App extends Application {
         primaryStage.setScene(new Scene(loader.load()));
         primaryStage.show();
     }
-
-    /**
-     * Created for PMD purposes.
-     */
-    public void dead() {
-        return;
-    }
 }
