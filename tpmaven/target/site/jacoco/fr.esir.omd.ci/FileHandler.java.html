@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FileHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tpmaven</a> &gt; <a href="index.source.html" class="el_package">fr.esir.omd.ci</a> &gt; <span class="el_source">FileHandler.java</span></div><h1>FileHandler.java</h1><pre class="source lang-java linenums">package fr.esir.omd.ci;
+
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.List;
+
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVPrinter;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.itextpdf.text.Document;
+import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.Paragraph;
+import com.itextpdf.text.pdf.PdfWriter;
+
+<span class="nc" id="L18">public class FileHandler {</span>
+        /**
+         * Export list of tasks to json
+         * @param tasks list of tasks
+         * @param filePath where to save the list
+         */
+        public void saveAsJson(List&lt;Task&gt; tasks, String filePath) throws IOException {
+<span class="nc" id="L25">        Gson gson = new GsonBuilder().setPrettyPrinting().create();</span>
+<span class="nc" id="L26">        try (FileWriter writer = new FileWriter(filePath)) {</span>
+<span class="nc" id="L27">            gson.toJson(tasks, writer);</span>
+        }
+<span class="nc" id="L29">    }</span>
+
+    /**
+     * Export list of tasks to csv
+     * @param tasks list of tasks
+     * @param filePath where to save the list
+     */
+    public void saveAsCsv(List&lt;Task&gt; tasks, String filePath) throws IOException {
+<span class="nc" id="L37">        try (CSVPrinter printer = new CSVPrinter(new FileWriter(filePath), CSVFormat.DEFAULT.builder().setHeader(&quot;Title&quot;, &quot;Description&quot;, &quot;Completed&quot;).build())) {</span>
+<span class="nc bnc" id="L38" title="All 2 branches missed.">            for (Task task : tasks) {</span>
+<span class="nc" id="L39">                printer.printRecord(task.getTitle(), task.getDescription(), task.isCompleted());</span>
+<span class="nc" id="L40">            }</span>
+        }
+<span class="nc" id="L42">    }</span>
+
+    /**
+     * Export list of tasks to pdf
+     * @param tasks list of tasks
+     * @param filePath where to save the list
+     */
+    public void generatePdf(List&lt;Task&gt; tasks, String filePath) throws DocumentException, IOException {
+<span class="nc" id="L50">        Document document = new Document();</span>
+<span class="nc" id="L51">        PdfWriter.getInstance(document, new FileOutputStream(filePath));</span>
+<span class="nc" id="L52">        document.open();</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        for (Task task : tasks) {</span>
+<span class="nc" id="L54">            document.add(new Paragraph(&quot;Title: &quot; + task.getTitle()));</span>
+<span class="nc" id="L55">            document.add(new Paragraph(&quot;Description: &quot; + task.getDescription()));</span>
+<span class="nc" id="L56">            document.add(new Paragraph(&quot;Completed: &quot; + task.isCompleted()));</span>
+<span class="nc" id="L57">            document.add(new Paragraph(&quot;\n&quot;));</span>
+<span class="nc" id="L58">        }</span>
+<span class="nc" id="L59">        document.close();</span>
+<span class="nc" id="L60">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

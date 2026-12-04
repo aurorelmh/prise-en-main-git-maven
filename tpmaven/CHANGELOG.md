@@ -2,6 +2,15 @@
 
 Changelog for alemanach tp3-omd.
 
+## Unreleased
+### No issue
+
+**Add scm plugin, link gitlab repo, generate changelog**
+
+
+[e414dd05623931b](https://gitlab2.istic.univ-rennes1.fr/alemanach/tp3-omd/-/commit/e414dd05623931b) Aurore *2026-12-04 09:15:17*
+
+
 ## refs/tags/v1.0
 ### No issue
 
