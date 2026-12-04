@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd-cpd xmlns="https://pmd-code.org/schema/cpd-report"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         pmdVersion="7.17.0"
+         timestamp="2026-12-04T09:35:50.374597701+01:00"
+         version="1.0.0"
+         xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd">
+   <file path="/home/oror/Documents/ESIR2-S7/omd/TP3/tp3-omd/tpmaven/src/main/java/fr/esir/omd/ci/App.java"
+         totalNumberOfTokens="164"/>
+   <file path="/home/oror/Documents/ESIR2-S7/omd/TP3/tp3-omd/tpmaven/src/main/java/fr/esir/omd/ci/FileHandler.java"
+         totalNumberOfTokens="259"/>
+   <file path="/home/oror/Documents/ESIR2-S7/omd/TP3/tp3-omd/tpmaven/src/main/java/fr/esir/omd/ci/Task.java"
+         totalNumberOfTokens="112"/>
+   <file path="/home/oror/Documents/ESIR2-S7/omd/TP3/tp3-omd/tpmaven/src/main/java/fr/esir/omd/ci/TaskController.java"
+         totalNumberOfTokens="243"/>
+   <file path="/home/oror/Documents/ESIR2-S7/omd/TP3/tp3-omd/tpmaven/src/main/java/fr/esir/omd/ci/TaskManager.java"
+         totalNumberOfTokens="90"/>
+   <duplication lines="12" tokens="36">
+      <file begintoken="20"
+            column="9"
+            endcolumn="19"
+            endline="26"
+            endtoken="55"
+            line="15"
+            path="/home/oror/Documents/ESIR2-S7/omd/TP3/tp3-omd/tpmaven/src/main/java/fr/esir/omd/ci/App.java"/>
+      <file begintoken="56"
+            column="9"
+            endcolumn="19"
+            endline="38"
+            endtoken="91"
+            line="27"
+            path="/home/oror/Documents/ESIR2-S7/omd/TP3/tp3-omd/tpmaven/src/main/java/fr/esir/omd/ci/App.java"/>
+      <codefragment><![CDATA[        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+]]></codefragment>
+   </duplication>
+</pmd-cpd>

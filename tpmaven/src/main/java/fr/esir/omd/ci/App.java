@@ -8,9 +8,34 @@ import javafx.stage.Stage;
 public class App extends Application {
     /**
      * Main function to launch the app.
-     * @param args
+     * @param args given at execution.
      */
     public static void main(final String[] args) {
+        boolean res;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
+        res = true;
         launch(args);
     }
 
@@ -24,5 +49,12 @@ public class App extends Application {
         primaryStage.setTitle("Liste de Tâches");
         primaryStage.setScene(new Scene(loader.load()));
         primaryStage.show();
+    }
+
+    /**
+     * Created for PMD purposes.
+     */
+    public void dead() {
+        return;
     }
 }

@@ -216,6 +216,15 @@
           </reportSet>
         </reportSets>
       </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-pmd-plugin</artifactId>
+        <version>3.28.0</version>
+        <configuration>
+          <linkXref>true</linkXref>
+          <minimumTokens>15</minimumTokens>
+        </configuration>
+      </plugin>
     </plugins>
   </reporting>
 </project>
